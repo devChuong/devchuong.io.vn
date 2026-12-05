@@ -74,20 +74,20 @@ export const APPS_DATA: AppItem[] = [
   },
   {
     id: 'pinyin-tones',
-    name: 'Pinyin Tones Pro',
-    subdomain: 'Tiện ích macOS & Web',
+    name: 'Pinyin Tones Pro (v1.1.0)',
+    subdomain: 'Tiện ích macOS & iPadOS',
     url: 'https://github.com/devChuong',
     status: 'AVAILABLE / DESKTOP',
     statusColor: 'tertiary',
-    frameworkBadge: 'SWIFT + WASM',
-    description: 'Công cụ gõ và chuyển đổi thanh điệu Pinyin siêu tốc, phục vụ người học tiếng Trung, dịch thuật và nghiên cứu học thuật với kiến trúc chạy ngầm native không rò rỉ bộ nhớ.',
+    frameworkBadge: 'SWIFT 5.9 + SWIFTUI',
+    description: 'Bộ gõ và chuyển đổi thanh điệu Pinyin chuẩn 416 âm tiết siêu tốc (< 0.003ms) cho macOS Menu Bar & iPadOS Keyboard. Chạy song song mượt mà với EVKey, tự khởi động qua SMAppService, tích hợp Control Panel 5 tab, Shorthand & App Blacklist.',
     features: [
-      { label: 'Performance', value: 'Daemon siêu nhẹ < 15MB RAM' },
-      { label: 'Trigger Engine', value: 'Phím tắt toàn hệ thống' },
-      { label: 'Lexicon', value: 'Từ điển ngoại tuyến tích hợp' }
+      { label: 'Performance', value: 'Daemon siêu nhẹ 12.4MB RAM' },
+      { label: 'Coexistence', value: 'Chạy song song EVKey + SMAppService' },
+      { label: 'Lexicon', value: 'Whitelist 416 âm tiết & Shorthand' }
     ],
     ctaText: 'Xem tài liệu & Bộ cài đặt',
-    metricsText: 'NATIVE MACOS APP / DMG PACKAGED',
+    metricsText: 'MACOS 13+ & IPADOS 16+ • NATIVE SWIFT',
     isExternal: true
   },
   {
