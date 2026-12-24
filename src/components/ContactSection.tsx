@@ -1,14 +1,30 @@
 import React, { useState } from 'react';
-import { Mail, Check, Copy, Terminal, Send, ArrowUpRight, Globe, CheckCircle2, PhoneCall } from 'lucide-react';
+import {
+  Mail,
+  Check,
+  Copy,
+  Terminal,
+  Send,
+  ArrowUpRight,
+  Globe,
+  CheckCircle2,
+  PhoneCall,
+  Loader2,
+  AlertCircle,
+} from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { ZaloIcon, WhatsAppIcon } from './icons/ContactIcons';
 
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
+
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PROFILE.email);
@@ -16,16 +32,65 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setName('');
-      setEmail('');
-      setMessage('');
-      setFormSubmitted(false);
-    }, 5000);
+  const resetFeedback = () => {
+    if (status === 'success' || status === 'error') {
+      setStatus('idle');
+      setErrorMessage('');
+    }
   };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === 'submitting') return;
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, website }),
+      });
+
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+
+      if (res.ok && data?.ok) {
+        setName('');
+        setEmail('');
+        setMessage('');
+        setWebsite('');
+        setStatus('success');
+      } else {
+        setErrorMessage(
+          data?.error ||
+            'Không thể kết nối máy chủ gửi email. Vui lòng thử lại hoặc gửi trực tiếp tới devchuong@gmail.com.'
+        );
+        setStatus('error');
+      }
+    } catch {
+      setErrorMessage(
+        'Không thể kết nối máy chủ gửi email. Vui lòng thử lại hoặc gửi trực tiếp tới devchuong@gmail.com.'
+      );
+      setStatus('error');
+    }
+  };
+
+  const terminalStatusLabel =
+    status === 'submitting'
+      ? 'DISPATCHING...'
+      : status === 'success'
+        ? 'DISPATCHED'
+        : status === 'error'
+          ? 'TRANSMISSION ERROR'
+          : 'TERMINAL READY';
+
+  const terminalStatusColor =
+    status === 'submitting'
+      ? 'text-primary'
+      : status === 'error'
+        ? 'text-rose-400'
+        : 'text-secondary';
 
   return (
     <section className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16" id="contact">
@@ -187,67 +252,131 @@ export const ContactSection: React.FC = () => {
                 dispatch_inquiry.sh
               </span>
             </div>
-            <span className="font-mono text-[10px] text-secondary uppercase font-bold">
-              TERMINAL READY
+            <span className={`font-mono text-[10px] uppercase font-bold ${terminalStatusColor}`}>
+              {terminalStatusLabel}
             </span>
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            {/* Honeypot field to catch bots */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div className="flex flex-col gap-1.5">
-              <label className="font-mono text-[11px] text-slate-400 uppercase font-bold">
+              <label
+                htmlFor="contact-name"
+                className="font-mono text-[11px] text-slate-400 uppercase font-bold"
+              >
                 Tên cá nhân / Doanh nghiệp
               </label>
               <input
+                id="contact-name"
                 type="text"
                 required
+                minLength={2}
+                maxLength={120}
+                disabled={status === 'submitting'}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  resetFeedback();
+                }}
                 placeholder="VD: Nguyễn Văn A / Công ty XYZ"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus:outline-none focus:border-primary transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:border-primary disabled:opacity-60 transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="font-mono text-[11px] text-slate-400 uppercase font-bold">
+              <label
+                htmlFor="contact-email"
+                className="font-mono text-[11px] text-slate-400 uppercase font-bold"
+              >
                 Email liên hệ
               </label>
               <input
+                id="contact-email"
                 type="email"
                 required
+                maxLength={254}
+                disabled={status === 'submitting'}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  resetFeedback();
+                }}
                 placeholder="you@company.com"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus:outline-none focus:border-primary transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:border-primary disabled:opacity-60 transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="font-mono text-[11px] text-slate-400 uppercase font-bold">
+              <label
+                htmlFor="contact-message"
+                className="font-mono text-[11px] text-slate-400 uppercase font-bold"
+              >
                 Nội dung trao đổi / Quy mô dự án
               </label>
               <textarea
+                id="contact-message"
                 rows={3}
                 required
+                minLength={10}
+                maxLength={5000}
+                disabled={status === 'submitting'}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  resetFeedback();
+                }}
                 placeholder="Mô tả tóm tắt nhu cầu hợp tác, tuyển dụng hoặc bài toán kỹ thuật..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus:outline-none focus:border-primary transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 font-mono text-xs placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:border-primary disabled:opacity-60 transition-colors resize-none"
               ></textarea>
             </div>
 
-            {formSubmitted && (
-              <div className="p-3 rounded-xl bg-secondary/10 border border-secondary/30 text-secondary font-mono text-xs flex items-center gap-2">
+            {status === 'success' && (
+              <div
+                role="status"
+                className="p-3 rounded-xl bg-secondary/10 border border-secondary/30 text-secondary font-mono text-xs flex items-center gap-2"
+              >
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Đã ghi nhận yêu cầu! Tôi sẽ phản hồi qua email trong vòng 24h.</span>
+                <span>Đã gửi email thành công! Tôi sẽ phản hồi trong vòng 24h.</span>
+              </div>
+            )}
+
+            {status === 'error' && (
+              <div
+                role="alert"
+                className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 font-mono text-xs flex items-start gap-2"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                <span>{errorMessage}</span>
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full mt-1 py-3 rounded-xl bg-primary text-slate-950 font-mono text-xs font-bold hover:bg-primary-light shadow-glow-primary transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+              disabled={status === 'submitting'}
+              className="w-full mt-1 py-3 rounded-xl bg-primary text-slate-950 font-mono text-xs font-bold hover:bg-primary-light shadow-glow-primary transition-all flex items-center justify-center gap-2 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090d] disabled:opacity-70 disabled:cursor-not-allowed"
             >
-              <span>Gửi thông điệp kết nối</span>
-              <Send className="w-3.5 h-3.5" />
+              {status === 'submitting' ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Đang gửi thông điệp...</span>
+                </>
+              ) : (
+                <>
+                  <span>Gửi thông điệp kết nối</span>
+                  <Send className="w-3.5 h-3.5" />
+                </>
+              )}
             </button>
           </form>
         </div>
