@@ -55,6 +55,24 @@ export const APPS_DATA: AppItem[] = [
     isExternal: true
   },
   {
+    id: 'thiep-code',
+    name: 'Thiệp Code - Thiệp Chúc Mừng Tương Tác',
+    subdomain: 'thiep.devchuong.io.vn',
+    url: 'https://thiep.devchuong.io.vn',
+    status: 'ONLINE / PRODUCTION',
+    statusColor: 'secondary',
+    frameworkBadge: 'NEXT.JS 15 + CANVAS 2D',
+    description: 'Nền tảng tạo và gửi thiệp chúc mừng tương tác bằng code (Giáng Sinh, Năm Mới, kỷ niệm) với hiệu ứng Canvas 2D 60fps, hộp nhạc Web Audio API không bản quyền, album ảnh trái tim và Admin Studio bảo mật tạo link riêng tư & mã QR.',
+    features: [
+      { label: 'Interactive 60fps', value: 'Canvas 2D + Web Audio API' },
+      { label: 'Admin Studio', value: 'Live Preview 9:16 + Mã QR' },
+      { label: 'Hybrid Storage', value: 'Local Git + Vercel Blob 0đ' }
+    ],
+    ctaText: 'Truy cập thiep.devchuong.io.vn',
+    metricsText: '3 MẪU THIỆP TƯƠNG TÁC • 0Đ VERCEL + CLOUDFLARE',
+    isExternal: true
+  },
+  {
     id: 'mac-cleaner',
     name: 'Mac Disk Cleaner Pro 🍏',
     subdomain: 'Tiện ích macOS Portable',
@@ -106,7 +124,6 @@ export const APPS_DATA: AppItem[] = [
     ],
     ctaText: 'Xem Lộ trình & Nghiên cứu',
     metricsText: 'AGENTIC TOOLING EXPERIMENTS',
-    isExternal: false,
-    featured: true
+    isExternal: false
   }
 ];

@@ -29,7 +29,7 @@ export const AppHub: React.FC = () => {
         {/* Global Cluster Status */}
         <div className="flex items-center gap-2 font-mono text-xs text-slate-300 bg-slate-900/90 border border-slate-800 px-3.5 py-2 rounded-xl self-start">
           <span className="h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
-          <span>TẤT CẢ DỊCH VỤ HOẠT ĐỘNG BÌNH THƯỜNG (5/5 SẴN SÀNG)</span>
+          <span>TẤT CẢ DỊCH VỤ HOẠT ĐỘNG BÌNH THƯỜNG ({APPS_DATA.length}/{APPS_DATA.length} SẴN SÀNG)</span>
         </div>
       </div>
 
