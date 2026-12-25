@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative z-10 w-full bg-[#050608] border-t border-slate-800/80 mt-16">
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Col 1-2: Brand & Profile */}
           <div className="md:col-span-2 flex flex-col gap-4">
             <div className="flex items-center gap-3">
@@ -76,23 +76,23 @@ export const Footer: React.FC = () => {
             {/* Direct Phone Call Button */}
             <a
               href={`tel:${PROFILE.phone}`}
-              className="group p-2.5 rounded-xl bg-gradient-to-r from-emerald-500/10 to-teal-500/5 border border-emerald-500/30 hover:border-emerald-400/70 hover:shadow-glow-secondary transition-all flex items-center justify-between"
+              className="group p-2.5 rounded-xl bg-gradient-to-r from-emerald-500/10 to-teal-500/5 border border-emerald-500/30 hover:border-emerald-400/70 hover:shadow-glow-secondary transition-all flex items-center justify-between gap-2 w-full overflow-hidden"
               title="Gọi điện thoại trực tiếp cho Trần Văn Chương"
             >
-              <div className="flex items-center gap-2.5">
-                <div className="relative flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="relative flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 group-hover:scale-105 transition-transform shrink-0">
                   <PhoneCall className="w-3.5 h-3.5 animate-pulse" />
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-bold uppercase text-emerald-400/90 tracking-wider">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-[10px] font-bold uppercase text-emerald-400/90 tracking-wider truncate">
                     Điện thoại trực tiếp
                   </span>
-                  <span className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  <span className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors whitespace-nowrap">
                     {PROFILE.phoneDisplay}
                   </span>
                 </div>
               </div>
-              <span className="text-[10px] text-emerald-400 font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
+              <span className="text-[10px] text-emerald-400 font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors shrink-0 whitespace-nowrap">
                 Gọi ngay
               </span>
             </a>
@@ -152,7 +152,7 @@ export const Footer: React.FC = () => {
         <div className="pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px]">
-              Build 2026.11 // Cloudflare Edge Cached
+              Build 2026.12 // Cloudflare Edge Cached
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
             <span className="text-secondary text-[10px] font-bold">SYS_ONLINE</span>

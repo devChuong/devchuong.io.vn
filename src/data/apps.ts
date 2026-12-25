@@ -14,6 +14,8 @@ export interface AppItem {
   ctaText: string;
   metricsText: string;
   isExternal: boolean;
+  previewImage: string;
+  previewAlt: string;
   featured?: boolean;
 }
 
@@ -34,7 +36,9 @@ export const APPS_DATA: AppItem[] = [
     ],
     ctaText: 'Truy cập chitieu.devchuong.io.vn',
     metricsText: 'TỐC ĐỘ PHẢN HỒI < 5MS • 100% OFFLINE-READY',
-    isExternal: true
+    isExternal: true,
+    previewImage: '/previews/chitieu.jpg',
+    previewAlt: 'Ảnh chụp màn hình ứng dụng Quản Lý Chi Tiêu (chitieu.devchuong.io.vn)'
   },
   {
     id: 'eams',
@@ -52,7 +56,9 @@ export const APPS_DATA: AppItem[] = [
     ],
     ctaText: 'Truy cập eams.devchuong.io.vn',
     metricsText: 'POSTGRESQL + RPC BACKEND • ENTERPRISE SLA',
-    isExternal: true
+    isExternal: true,
+    previewImage: '/previews/eams.jpg',
+    previewAlt: 'Ảnh chụp màn hình hệ thống EAMS Quản Lý Thiết Bị & Vật Tư (eams.devchuong.io.vn)'
   },
   {
     id: 'thiep-code',
@@ -70,13 +76,15 @@ export const APPS_DATA: AppItem[] = [
     ],
     ctaText: 'Truy cập thiep.devchuong.io.vn',
     metricsText: '3 MẪU THIỆP TƯƠNG TÁC • 0Đ VERCEL + CLOUDFLARE',
-    isExternal: true
+    isExternal: true,
+    previewImage: '/previews/thiep-code.jpg',
+    previewAlt: 'Ảnh chụp màn hình nền tảng Thiệp Code tương tác (thiep.devchuong.io.vn)'
   },
   {
     id: 'mac-cleaner',
     name: 'Mac Disk Cleaner Pro 🍏',
     subdomain: 'Tiện ích macOS Portable',
-    url: 'https://github.com/devChuong',
+    url: '#contact',
     status: 'AVAILABLE / DESKTOP',
     statusColor: 'secondary',
     frameworkBadge: 'PYTHON 3 + APFS ENGINE',
@@ -86,15 +94,17 @@ export const APPS_DATA: AppItem[] = [
       { label: 'APFS Realtime', value: 'Đo dung lượng chuẩn xác' },
       { label: 'Safe Clean', value: 'Bảo vệ dữ liệu & mật khẩu' }
     ],
-    ctaText: 'Xem tài liệu & Bộ cài Portable',
-    metricsText: 'PORTABLE 1-CLICK • ZERO MEMORY FOOTPRINT',
-    isExternal: true
+    ctaText: 'Liên hệ nhận bộ cài / Tài liệu',
+    metricsText: 'PRIVATE REPO • PORTABLE 1-CLICK (THEO YÊU CẦU)',
+    isExternal: false,
+    previewImage: '/previews/mac-cleaner.jpg',
+    previewAlt: 'Giao diện minh họa ứng dụng Mac Disk Cleaner Pro theo dõi APFS và dọn cache'
   },
   {
     id: 'pinyin-tones',
     name: 'Pinyin Tones Pro (v1.1.0)',
     subdomain: 'Tiện ích macOS & iPadOS',
-    url: 'https://github.com/devChuong',
+    url: '#contact',
     status: 'AVAILABLE / DESKTOP',
     statusColor: 'tertiary',
     frameworkBadge: 'SWIFT 5.9 + SWIFTUI',
@@ -104,9 +114,11 @@ export const APPS_DATA: AppItem[] = [
       { label: 'Coexistence', value: 'Chạy song song EVKey + SMAppService' },
       { label: 'Lexicon', value: 'Whitelist 416 âm tiết & Shorthand' }
     ],
-    ctaText: 'Xem tài liệu & Bộ cài đặt',
-    metricsText: 'MACOS 13+ & IPADOS 16+ • NATIVE SWIFT',
-    isExternal: true
+    ctaText: 'Liên hệ nhận bộ cài / Tài liệu',
+    metricsText: 'PRIVATE REPO • MACOS 13+ & IPADOS 16+ (THEO YÊU CẦU)',
+    isExternal: false,
+    previewImage: '/previews/pinyin-tones.jpg',
+    previewAlt: 'Giao diện minh họa ứng dụng Pinyin Tones Pro v1.1.0 trên macOS'
   },
   {
     id: 'ai-labs',
@@ -124,6 +136,8 @@ export const APPS_DATA: AppItem[] = [
     ],
     ctaText: 'Xem Lộ trình & Nghiên cứu',
     metricsText: 'AGENTIC TOOLING EXPERIMENTS',
-    isExternal: false
+    isExternal: false,
+    previewImage: '/previews/ai-labs.jpg',
+    previewAlt: 'Sơ đồ kiến trúc AI Automation Labs & MCP Orchestrator'
   }
 ];

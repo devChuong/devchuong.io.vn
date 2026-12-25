@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ Năng lực &amp; Technical Spec Sheet — Trần Văn Chương | devchuong.io.vn</title>
+  <meta name="description" content="Hồ sơ năng lực (CV / Technical Spec Sheet) của Trần Văn Chương — Senior Full-stack Engineer & Solutions Architect." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2308090d'/><path d='M30 30 L50 70 L70 30' stroke='%2338bdf8' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='50' cy='32' r='6' fill='%2310b981'/></svg>" />
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --bg-page: #f1f5f9;
+      --bg-sheet: #ffffff;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg-page);
+      line-height: 1.5;
+      font-size: 13.5px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 9, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-back {
+      color: #e2e8f0;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    .btn-back:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .toolbar-note {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .btn-print {
+      color: #082f49;
+      background: #38bdf8;
+      border: 1px solid #38bdf8;
+    }
+
+    .btn-print:hover {
+      background: #7dd3fc;
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 24px auto 40px;
+      background: var(--bg-sheet);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      padding: 36px 40px;
+    }
+
+    .header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-left h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .role {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .contact-list {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: right;
+    }
+
+    .contact-list a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 5px;
+      margin-bottom: 11px;
+    }
+
+    .summary {
+      color: var(--ink-secondary);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line-soft);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .kpi-label {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .kpi-value.emerald {
+      color: var(--emerald);
+    }
+
+    .kpi-value.sky {
+      color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .project {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 11px 13px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .project-stack {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .project-url {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--emerald);
+      margin-bottom: 4px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .project p {
+      font-size: 11.8px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .project-meta {
+      margin-top: 6px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9.8px;
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .skill-group {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      break-inside: avoid;
+    }
+
+    .skill-group h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .skill-sub {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9.8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .skill-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .skill-group li {
+      font-size: 11.8px;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-badge {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .arch-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .arch-item {
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+      padding: 9px 11px;
+      border-radius: 0 6px 6px 0;
+      break-inside: avoid;
+    }
+
+    .arch-item.emerald {
+      border-left-color: var(--emerald);
+    }
+
+    .arch-item h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .arch-item p {
+      font-size: 11.4px;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .sheet {
+        margin: 12px;
+        padding: 20px;
+      }
+
+      .contact-list {
+        text-align: left;
+      }
+
+      .kpi-grid,
+      .projects-grid,
+      .skills-grid,
+      .arch-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 12px;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <a class="btn-back" href="/">← Quay lại devchuong.io.vn</a>
+    <span class="toolbar-note">Bản in A4 • Chọn “Save as PDF” để tải file PDF</span>
+    <button class="btn-print" type="button" onclick="window.print()">In / Lưu thành PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="header">
+      <div class="header-left">
+        <h1>Trần Văn Chương</h1>
+        <div class="role">Senior Full-stack Engineer &amp; Solutions Architect</div>
+        <span class="brand-tag">DevChuong Studio • Hồ sơ Năng lực &amp; Spec Sheet</span>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:devchuong@gmail.com">devchuong@gmail.com</a>
+        <a href="tel:+84914999783">0914.999.783 (Zalo / WhatsApp)</a>
+        <a href="https://devchuong.io.vn">devchuong.io.vn</a>
+        <a href="https://github.com/devChuong">github.com/devChuong</a>
+        <span>Việt Nam (UTC+7) // Remote Toàn cầu</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">01. Tóm tắt Năng lực &amp; Chỉ số Hạ tầng</h2>
+      <p class="summary">
+        Chuyên gia thiết kế kiến trúc hệ thống phân tán, ứng dụng web hiệu năng cao, tối ưu hóa hạ tầng Cloudflare/Vercel và tự động hóa quy trình với AI Agentic. Trực tiếp vận hành hệ sinh thái đa ứng dụng theo mô hình phân tách độc lập (Decoupled Subdomain Micro-Frontends) với chi phí nền $0.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Uptime Reliability</div>
+          <div class="kpi-value emerald">99.98%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Global Latency</div>
+          <div class="kpi-value sky">&lt; 42ms</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Architecture</div>
+          <div class="kpi-value">Decoupled</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Infra Cost Base</div>
+          <div class="kpi-value emerald">$0 Base</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">02. Hệ sinh thái Sản phẩm &amp; Dự án Thực tế</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">Quản Lý Chi Tiêu (Chitieu App)</span>
+            <span class="project-stack">NEXT.JS 15 + PWA</span>
+          </div>
+          <a class="project-url" href="https://chitieu.devchuong.io.vn">chitieu.devchuong.io.vn</a>
+          <p>Nền tảng tài chính cá nhân &amp; gia đình, đồng bộ IndexedDB ngoại tuyến, phân loại ngân sách tự động, trực quan hóa dòng tiền và xuất CSV/Excel/Backup.</p>
+          <div class="project-meta">Ghi nhận &lt; 5ms • Offline-First • Zero Data Loss</div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">EAMS - Quản Lý Thiết Bị &amp; Vật Tư</span>
+            <span class="project-stack">REACT 19 + TS</span>
+          </div>
+          <a class="project-url" href="https://eams.devchuong.io.vn">eams.devchuong.io.vn</a>
+          <p>Quản trị vòng đời tài sản doanh nghiệp bằng máy trạng thái hữu hạn (FSM), lệnh bảo trì tự động, quét mã QR/Barcode và phân quyền RBAC + Audit Log bất biến.</p>
+          <div class="project-meta">PostgreSQL + RPC • Rút ngắn 85% kiểm kê</div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">Thiệp Code - Thiệp Tương Tác</span>
+            <span class="project-stack">NEXT.JS 15 + CANVAS 2D</span>
+          </div>
+          <a class="project-url" href="https://thiep.devchuong.io.vn">thiep.devchuong.io.vn</a>
+          <p>Tạo &amp; gửi thiệp chúc mừng tương tác 60fps với hộp nhạc Web Audio API, album ảnh, Admin Studio xem trước 9:16 và xuất link riêng tư + mã QR.</p>
+          <div class="project-meta">Local Git + Vercel Blob 0đ • Production</div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">Mac Disk Cleaner Pro</span>
+            <span class="project-stack">PYTHON 3 + APFS</span>
+          </div>
+          <span class="project-url">Tiện ích macOS Portable (Private Repo)</span>
+          <p>Dọn dẹp &amp; tối ưu dung lượng MacBook không cần cài đặt (Zero-dependency), đo APFS thời gian thực, dọn rác NPM/Brew/Pip/Crash logs bảo vệ dữ liệu cá nhân.</p>
+          <div class="project-meta">Portable 1-Click • Zero Memory Footprint</div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">Pinyin Tones Pro (v1.1.0)</span>
+            <span class="project-stack">SWIFT 5.9 + SWIFTUI</span>
+          </div>
+          <span class="project-url">macOS Menu Bar &amp; iPadOS (Private Repo)</span>
+          <p>Bộ gõ &amp; chuyển đổi thanh điệu Pinyin chuẩn 416 âm tiết siêu tốc (&lt; 0.003ms), chạy song song EVKey, tự khởi động SMAppService, Shorthand &amp; App Blacklist.</p>
+          <div class="project-meta">Daemon 12.4MB RAM • Native macOS 13+ / iPadOS 16+</div>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <span class="project-name">AI Automation Labs &amp; MCP</span>
+            <span class="project-stack">PYTHON + MCP + RAG</span>
+          </div>
+          <span class="project-url">ai.devchuong.io.vn (In Active Dev)</span>
+          <p>Nghiên cứu workflow tự động hóa với Agentic AI, xây dựng server Model Context Protocol (MCP) tùy biến, điều phối LangGraph và quản trị Vibe-Coding pipeline.</p>
+          <div class="project-meta">MCP Servers • Tool Calling Governance</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">03. Ma trận Năng lực Kỹ thuật (Technical Matrix)</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Frontend &amp; UI Systems</h3>
+          <div class="skill-sub">Modern Web Ecosystem</div>
+          <ul>
+            <li><span>React 19 &amp; Next.js 15</span><span class="skill-badge">App Router</span></li>
+            <li><span>TypeScript</span><span class="skill-badge">Strict Typing</span></li>
+            <li><span>Tailwind CSS &amp; Radix UI</span><span class="skill-badge">Design System</span></li>
+            <li><span>Zustand &amp; TanStack Query</span><span class="skill-badge">State Sync</span></li>
+            <li><span>Core Web Vitals Optimization</span><span class="skill-badge">Score 99+</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Backend &amp; Data Pipelines</h3>
+          <div class="skill-sub">Distributed Runtimes</div>
+          <ul>
+            <li><span>Node.js / Express / Nest</span><span class="skill-badge">High Throughput</span></li>
+            <li><span>Python &amp; FastAPI</span><span class="skill-badge">Async APIs</span></li>
+            <li><span>PostgreSQL &amp; Prisma</span><span class="skill-badge">Relational</span></li>
+            <li><span>Redis Cache &amp; Queue</span><span class="skill-badge">Sub-1ms</span></li>
+            <li><span>REST &amp; RPC Schema Contracts</span><span class="skill-badge">Type-Safe</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Cloud, DevOps &amp; Edge</h3>
+          <div class="skill-sub">Global Edge &amp; CI/CD</div>
+          <ul>
+            <li><span>Cloudflare Workers &amp; WAF</span><span class="skill-badge">Edge Proxy</span></li>
+            <li><span>Vercel Platform Engine</span><span class="skill-badge">Zero-Config</span></li>
+            <li><span>Docker &amp; Containerization</span><span class="skill-badge">Isolation</span></li>
+            <li><span>GitHub Actions CI/CD Matrix</span><span class="skill-badge">Automated</span></li>
+            <li><span>Zero-Trust &amp; Strict SSL/TLS</span><span class="skill-badge">Enterprise</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>AI &amp; Agentic Systems</h3>
+          <div class="skill-sub">Intelligent Automation</div>
+          <ul>
+            <li><span>Model Context Protocol (MCP)</span><span class="skill-badge">MCP Servers</span></li>
+            <li><span>LangGraph &amp; Agentic Loops</span><span class="skill-badge">Multi-Agent</span></li>
+            <li><span>Vector Search &amp; Local RAG</span><span class="skill-badge">Embeddings</span></li>
+            <li><span>Claude &amp; Gemini API Integration</span><span class="skill-badge">Tool Calling</span></li>
+            <li><span>Vibe-Coding Pipeline Governance</span><span class="skill-badge">10x Agility</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">04. Case Studies &amp; Kiến trúc Điểm nhấn</h2>
+      <div class="arch-list">
+        <div class="arch-item">
+          <h4>Decoupled Edge Routing</h4>
+          <p>Ủy quyền DNS Cloudflare + Vercel Custom Domains và GitHub Actions phân luồng độc lập theo repo. Khoanh vùng lỗi 100% (Zero Blast Radius) với chi phí $0/tháng.</p>
+        </div>
+        <div class="arch-item emerald">
+          <h4>Offline-First Sync Engine</h4>
+          <p>IndexedDB làm Single Source of Truth kết hợp Event-Sourced Mutation Queue và đồng bộ nền tự giải quyết xung đột. Độ trễ ghi &lt; 5ms trên 10,000+ giao dịch.</p>
+        </div>
+        <div class="arch-item">
+          <h4>Enterprise Asset FSM</h4>
+          <p>Máy trạng thái hữu hạn kiểm soát bàn giao thiết bị qua mã QR/Barcode kèm append-only audit trail PostgreSQL, rút ngắn 85% thời gian kiểm kê.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Hồ sơ cập nhật trực tuyến: https://devchuong.io.vn/ho-so-nang-luc.html</span>
+      <span>© 2026 Trần Văn Chương (DevChuong Studio)</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -63,11 +63,13 @@ export const Hero: React.FC = () => {
           </a>
 
           <a
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-950/60 text-slate-400 font-mono text-xs hover:text-white transition-colors"
+            href="/ho-so-nang-luc.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-slate-300 font-mono text-xs hover:border-primary/40 hover:text-white transition-colors"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Tải Hồ sơ Năng lực / Spec Sheet</span>
+            <FileText className="w-3.5 h-3.5 text-primary" />
+            <span>Xem / Tải Hồ sơ Năng lực (PDF)</span>
           </a>
         </div>
       </div>
@@ -92,7 +94,7 @@ export const Hero: React.FC = () => {
               <Gauge className="w-4 h-4 text-primary" />
             </div>
             <span className="font-mono text-2xl font-bold text-primary">&lt; 42ms</span>
-            <span className="font-mono text-10px text-slate-500 uppercase">Cloudflare PoP Anycast</span>
+            <span className="font-mono text-[10px] text-slate-500 uppercase">Cloudflare PoP Anycast</span>
           </div>
 
           {/* Metric 3 */}

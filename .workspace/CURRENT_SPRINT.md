@@ -15,3 +15,10 @@ Triển khai Landing Page & Central Portal Hub hoàn chỉnh cho tên miền `de
 - [x] **TASK-09: Live Hotline Beacon, Direct Calling, Zalo & WhatsApp Integration**: Bổ sung số điện thoại `+84914999783` (hiển thị `0914.999.783`), hiệu ứng beacon live radar pulse, nút gọi điện thoại nhanh `tel:`, nút chat Zalo và WhatsApp vào Footer và ContactSection.
 - [x] **TASK-10: Add Thiệp Code (thiep.devchuong.io.vn)**: Bổ sung subdomain sản phẩm tương tác "Thiệp Code" vào Hệ sinh thái Ứng dụng Thực tế (6/6 nodes) và cân đối bố cục lưới 2 cột.
 - [x] **TASK-11: Live Contact Form API Integration (Vercel Serverless Function + Resend)**: Tạo `api/contact.ts` gọi Resend REST API bằng native `fetch` (0 dependency mới), kèm validation, escape HTML, honeypot chống spam, ưu tiên `CF-Connecting-IP`; nâng cấp `ContactSection.tsx` xử lý loading/success/error và a11y; cập nhật `tsconfig.json`, `.gitignore`, `.env.example`.
+- [x] **TASK-12: Commercial & UI/UX Polish Audit Fixes (Bước 1)**:
+  - Tạo `public/og-preview.png` (1200×630) + bổ sung đầy đủ meta `og:image:*` và `twitter:image` trong `index.html`.
+  - Sửa bố cục `Navbar.tsx` không gãy dòng ở `1280px` (chuyển uptime pill lên `2xl`, thêm `whitespace-nowrap shrink-0`, `min-w-0` trên brand).
+  - Sửa tràn nút `Gọi ngay` ở `Footer.tsx` trên mobile `390px` (`sm:grid-cols-2 lg:grid-cols-4`, `min-w-0`, `shrink-0 whitespace-nowrap`) và sửa typo `text-10px` -> `text-[10px]` ở `Hero.tsx`.
+  - Tạo trang CV / Spec Sheet chuẩn in A4 (`public/ho-so-nang-luc.html`), nối đúng 2 nút *Hồ sơ / Resume* và *Xem / Tải Hồ sơ Năng lực (PDF)*.
+  - Bổ sung 6 ảnh preview sản phẩm (`public/previews/*.jpg`, chụp thật 3 subdomain live + mockup 2 app macOS & AI Labs) vào `AppHub.tsx` và chuyển 2 app private repo (`mac-cleaner`, `pinyin-tones`) về `#contact` với nhãn *Liên hệ nhận bộ cài / Tài liệu*.
+  - Kiểm thử `npm run build` + Browser QA tại `1280×800` và `390×844` (0 lỗi console, 0 tràn ngang, HTTP 200 toàn bộ assets).

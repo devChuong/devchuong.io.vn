@@ -4,7 +4,7 @@ import { APPS_DATA } from '../data/apps';
 
 export const AppHub: React.FC = () => {
   return (
-    <section className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-8" id="ecosystem">
+    <section className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col gap-8" id="ecosystem">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="flex flex-col gap-2 max-w-2xl">
@@ -53,14 +53,14 @@ export const AppHub: React.FC = () => {
           return (
             <div
               key={app.id}
-              className={`group relative rounded-2xl glass-panel p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl glass-panel-hover ${
+              className={`group relative rounded-2xl glass-panel p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6 shadow-xl glass-panel-hover ${
                 app.featured ? 'lg:col-span-2' : ''
               }`}
             >
               <div className="flex flex-col gap-4">
                 {/* Top Row Status & Domain */}
                 <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold border flex items-center gap-1.5 ${badgeBg}`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${dotBg} animate-pulse`}></span>
                       {app.status}
@@ -74,6 +74,35 @@ export const AppHub: React.FC = () => {
                     {app.subdomain}
                   </span>
                 </div>
+
+                {/* Visual Product Preview Frame */}
+                <a
+                  href={app.url}
+                  {...(app.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group/preview relative block overflow-hidden rounded-xl border border-slate-800/90 bg-[#08090d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  aria-label={`Xem ${app.name}`}
+                >
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0c1018] border-b border-slate-800/80">
+                    <span className="h-2 w-2 rounded-full bg-rose-500/75"></span>
+                    <span className="h-2 w-2 rounded-full bg-amber-400/75"></span>
+                    <span className="h-2 w-2 rounded-full bg-emerald-400/75"></span>
+                    <span className="ml-2 font-mono text-[10px] text-slate-400 truncate">
+                      {app.subdomain}
+                    </span>
+                  </div>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08090d]">
+                    <img
+                      src={app.previewImage}
+                      alt={app.previewAlt}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top group-hover/preview:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08090d]/70 to-transparent"></div>
+                  </div>
+                </a>
 
                 {/* Title & Description */}
                 <div className="flex flex-col gap-2">
@@ -118,18 +147,18 @@ export const AppHub: React.FC = () => {
                     href={app.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 font-mono text-xs font-bold hover:bg-primary-light shadow-glow-primary transition-all active:scale-95"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-slate-950 font-mono text-xs font-bold hover:bg-primary-light shadow-glow-primary transition-all active:scale-95 whitespace-nowrap shrink-0"
                   >
                     <span>{app.ctaText}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 ) : (
                   <a
                     href={app.url}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-mono text-xs font-semibold hover:bg-slate-700 transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-mono text-xs font-semibold hover:bg-slate-700 transition-all whitespace-nowrap shrink-0"
                   >
                     <span>{app.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 )}
               </div>
