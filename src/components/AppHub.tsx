@@ -75,64 +75,77 @@ export const AppHub: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Visual Product Preview Frame */}
-                <a
-                  href={app.url}
-                  {...(app.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group/preview relative block overflow-hidden rounded-xl border border-slate-800/90 bg-[#08090d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                  aria-label={`Xem ${app.name}`}
+                {/* Card Body: horizontal 2-col on featured full-width cards */}
+                <div
+                  className={
+                    app.featured
+                      ? 'flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-7 lg:items-center'
+                      : 'flex flex-col gap-4'
+                  }
                 >
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0c1018] border-b border-slate-800/80">
-                    <span className="h-2 w-2 rounded-full bg-rose-500/75"></span>
-                    <span className="h-2 w-2 rounded-full bg-amber-400/75"></span>
-                    <span className="h-2 w-2 rounded-full bg-emerald-400/75"></span>
-                    <span className="ml-2 font-mono text-[10px] text-slate-400 truncate">
-                      {app.subdomain}
-                    </span>
-                  </div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08090d]">
-                    <img
-                      src={app.previewImage}
-                      alt={app.previewAlt}
-                      width={960}
-                      height={600}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top group-hover/preview:scale-[1.03] transition-transform duration-500"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08090d]/70 to-transparent"></div>
-                  </div>
-                </a>
-
-                {/* Title & Description */}
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-primary transition-colors flex items-center gap-2">
-                    <span>{app.name}</span>
-                    {app.isExternal && (
-                      <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                    )}
-                  </h3>
-
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    {app.description}
-                  </p>
-                </div>
-
-                {/* Feature Chips */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                  {app.features.map((feat, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-[#08090d]/90 border border-slate-800/80 flex flex-col gap-0.5"
-                    >
-                      <span className="font-mono text-[10px] text-primary uppercase font-bold tracking-wider">
-                        {feat.label}
-                      </span>
-                      <span className="text-xs text-slate-200 font-medium">
-                        {feat.value}
+                  {/* Visual Product Preview Frame */}
+                  <a
+                    href={app.url}
+                    {...(app.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={`group/preview relative block overflow-hidden rounded-xl border border-slate-800/90 bg-[#08090d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+                      app.featured ? 'lg:col-span-5' : ''
+                    }`}
+                    aria-label={`Xem ${app.name}`}
+                  >
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0c1018] border-b border-slate-800/80">
+                      <span className="h-2 w-2 rounded-full bg-rose-500/75"></span>
+                      <span className="h-2 w-2 rounded-full bg-amber-400/75"></span>
+                      <span className="h-2 w-2 rounded-full bg-emerald-400/75"></span>
+                      <span className="ml-2 font-mono text-[10px] text-slate-400 truncate">
+                        {app.subdomain}
                       </span>
                     </div>
-                  ))}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08090d]">
+                      <img
+                        src={app.previewImage}
+                        alt={app.previewAlt}
+                        width={960}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top group-hover/preview:scale-[1.03] transition-transform duration-500"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08090d]/70 to-transparent"></div>
+                    </div>
+                  </a>
+
+                  {/* Title, Description & Feature Chips */}
+                  <div className={app.featured ? 'flex flex-col gap-4 lg:col-span-7' : 'flex flex-col gap-4'}>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-primary transition-colors flex items-center gap-2">
+                        <span>{app.name}</span>
+                        {app.isExternal && (
+                          <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        )}
+                      </h3>
+
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        {app.description}
+                      </p>
+                    </div>
+
+                    {/* Feature Chips */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                      {app.features.map((feat, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-xl bg-[#08090d]/90 border border-slate-800/80 flex flex-col gap-0.5"
+                        >
+                          <span className="font-mono text-[10px] text-primary uppercase font-bold tracking-wider">
+                            {feat.label}
+                          </span>
+                          <span className="text-xs text-slate-200 font-medium">
+                            {feat.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 

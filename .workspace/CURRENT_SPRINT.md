@@ -22,3 +22,8 @@ Triển khai Landing Page & Central Portal Hub hoàn chỉnh cho tên miền `de
   - Tạo trang CV / Spec Sheet chuẩn in A4 (`public/ho-so-nang-luc.html`), nối đúng 2 nút *Hồ sơ / Resume* và *Xem / Tải Hồ sơ Năng lực (PDF)*.
   - Bổ sung 6 ảnh preview sản phẩm (`public/previews/*.jpg`, chụp thật 3 subdomain live + mockup 2 app macOS & AI Labs) vào `AppHub.tsx` và chuyển 2 app private repo (`mac-cleaner`, `pinyin-tones`) về `#contact` với nhãn *Liên hệ nhận bộ cài / Tài liệu*.
   - Kiểm thử `npm run build` + Browser QA tại `1280×800` và `390×844` (0 lỗi console, 0 tràn ngang, HTTP 200 toàn bộ assets).
+- [x] **TASK-13: Add dichvu.devchuong.io.vn to Ecosystem Hub (7/7 Balanced Grid)**:
+  - Chụp ảnh thật `public/previews/dichvu.jpg` (`960×600`) từ `https://dichvu.devchuong.io.vn/`.
+  - Bổ sung thẻ **Web Mini 24h - Dịch Vụ Web & Menu QR** vào `src/data/apps.ts` (đủ 4/4 subdomain web live ở 2 hàng trên) và bật `featured: true` cho `ai-labs`.
+  - Nâng cấp `src/components/AppHub.tsx` hiển thị bố cục ngang 2 cột (`lg:grid-cols-12`) cho thẻ `featured` để cân đối lưới 7 thẻ (`2 + 2 + 2 + 1 full-width`).
+  - Đồng bộ `public/ho-so-nang-luc.html` và push production lên `https://devchuong.io.vn`.

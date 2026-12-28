@@ -5,11 +5,11 @@
   "github": "devChuong",
   "domain": "devchuong.io.vn",
   "repository": "https://github.com/devChuong/devchuong.io.vn",
-  "version": "v1.5.0",
+  "version": "v1.5.1",
   "contact_api": "/api/contact (Vercel Function + Resend REST API)",
   "og_image": "/og-preview.png (1200x630 PNG)",
   "resume_page": "/ho-so-nang-luc.html (Print-ready A4 CV / Spec Sheet)",
-  "product_previews": "/previews/{chitieu,eams,thiep-code,mac-cleaner,pinyin-tones,ai-labs}.jpg",
+  "product_previews": "/previews/{chitieu,eams,thiep-code,dichvu,mac-cleaner,pinyin-tones,ai-labs}.jpg",
   "phone": "+84914999783",
   "phone_display": "0914.999.783",
   "zalo": "https://zalo.me/0914999783",
@@ -29,6 +29,7 @@
     "chitieu (Next.js 15 PWA)",
     "eams (React 19 Enterprise)",
     "thiep-code (Next.js 15 Interactive Cards - thiep.devchuong.io.vn)",
+    "dichvu (Vite + React 18 SME Web Mini & QR Menu - dichvu.devchuong.io.vn)",
     "mac-cleaner (Mac Disk Cleaner Pro - Python 3 + APFS)",
     "pinyin-tones (Pinyin Tones Pro - Swift + WASM)",
     "ai-labs (AI Automation Labs & MCP)"
@@ -41,5 +42,5 @@
     "domain_status": "LIVE_AND_SECURE",
     "ssl_mode": "Flexible (Cloudflare SSL Active)"
   },
-  "last_updated": "2026-12-25T22:48:00+07:00"
+  "last_updated": "2026-12-28T21:03:00+07:00"
 }

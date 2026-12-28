@@ -81,6 +81,26 @@ export const APPS_DATA: AppItem[] = [
     previewAlt: 'Ảnh chụp màn hình nền tảng Thiệp Code tương tác (thiep.devchuong.io.vn)'
   },
   {
+    id: 'dichvu',
+    name: 'Web Mini 24h - Dịch Vụ Web & Menu QR',
+    subdomain: 'dichvu.devchuong.io.vn',
+    url: 'https://dichvu.devchuong.io.vn',
+    status: 'ONLINE / PRODUCTION',
+    statusColor: 'secondary',
+    frameworkBadge: 'VITE + REACT 18 + TW',
+    description: 'Cổng dịch vụ triển khai nhanh Web Mini, Menu QR tại bàn và Trang Giới Thiệu chuẩn điện thoại cho quán cà phê, tiệm spa và cửa hàng nhỏ. Tối ưu tốc độ mở trên Zalo/mobile, kèm bộ mẫu trực quan và bảng giá trọn gói minh bạch.',
+    features: [
+      { label: 'Fast Delivery', value: 'Bàn giao mẫu trong 24h' },
+      { label: 'Mobile-First', value: 'Menu QR & Nút Zalo 1 chạm' },
+      { label: 'Zero Overhead', value: 'Static CDN 0đ + Bảo mật WAF' }
+    ],
+    ctaText: 'Truy cập dichvu.devchuong.io.vn',
+    metricsText: 'MOBILE-FIRST SME PORTAL • 0Đ VERCEL + CLOUDFLARE',
+    isExternal: true,
+    previewImage: '/previews/dichvu.jpg',
+    previewAlt: 'Ảnh chụp màn hình cổng dịch vụ Web Mini 24h và Menu QR (dichvu.devchuong.io.vn)'
+  },
+  {
     id: 'mac-cleaner',
     name: 'Mac Disk Cleaner Pro 🍏',
     subdomain: 'Tiện ích macOS Portable',
@@ -138,6 +158,7 @@ export const APPS_DATA: AppItem[] = [
     metricsText: 'AGENTIC TOOLING EXPERIMENTS',
     isExternal: false,
     previewImage: '/previews/ai-labs.jpg',
-    previewAlt: 'Sơ đồ kiến trúc AI Automation Labs & MCP Orchestrator'
+    previewAlt: 'Sơ đồ kiến trúc AI Automation Labs & MCP Orchestrator',
+    featured: true
   }
 ];
