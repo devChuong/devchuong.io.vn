@@ -101,6 +101,26 @@ export const APPS_DATA: AppItem[] = [
     previewAlt: 'Ảnh chụp màn hình cổng dịch vụ Web Mini 24h và Menu QR (dichvu.devchuong.io.vn)'
   },
   {
+    id: 'com',
+    name: 'Quản Lý Cơm & Quỹ Phòng BDSC',
+    subdomain: 'com.devchuong.io.vn',
+    url: 'https://com.devchuong.io.vn',
+    status: 'ONLINE / PRODUCTION',
+    statusColor: 'secondary',
+    frameworkBadge: 'NEXT.JS 15 + NEON',
+    description: 'Ứng dụng PWA quản lý suất ăn hằng ngày và sổ mua đồ chung cho 24 nhân sự nội bộ phòng BDSC. Hỗ trợ tự đặt/cắt cơm trước 09:00, bảng chấm cơm 31 ngày, xuất Excel/PNG Zalo, đối chiếu quỹ 2 vế và mã VietQR tự động.',
+    features: [
+      { label: 'Meal Matrix', value: 'Bảng chấm cơm 31 ngày & Excel' },
+      { label: 'Shared Fund', value: 'Đối chiếu 2 vế & VietQR tự động' },
+      { label: 'Cloud Native', value: 'Neon Postgres + Vercel Blob 0đ' }
+    ],
+    ctaText: 'Truy cập com.devchuong.io.vn',
+    metricsText: 'PWA NỘI BỘ 24 NHÂN SỰ • NEON + VERCEL BLOB 0Đ',
+    isExternal: true,
+    previewImage: '/previews/com.jpg',
+    previewAlt: 'Ảnh chụp màn hình ứng dụng Quản Lý Cơm & Quỹ Phòng BDSC (com.devchuong.io.vn)'
+  },
+  {
     id: 'mac-cleaner',
     name: 'Mac Disk Cleaner Pro 🍏',
     subdomain: 'Tiện ích macOS Portable',
@@ -158,7 +178,6 @@ export const APPS_DATA: AppItem[] = [
     metricsText: 'AGENTIC TOOLING EXPERIMENTS',
     isExternal: false,
     previewImage: '/previews/ai-labs.jpg',
-    previewAlt: 'Sơ đồ kiến trúc AI Automation Labs & MCP Orchestrator',
-    featured: true
+    previewAlt: 'Sơ đồ kiến trúc AI Automation Labs & MCP Orchestrator'
   }
 ];
